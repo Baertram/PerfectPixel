@@ -711,16 +711,6 @@ PP.compatibility = function ()
 
         -- ===============================================================================================--
 
-        -- ==LuiExtended==--
-        if LUIE then
-            PP:CreateBackground(LUIE_Changelog_Background, --[[#1]] nil, nil, nil, 0, 0, --[[#2]] nil, nil, nil, 0, 0)
-            PP.ScrollBar(LUIE_Changelog_ContainerScrollBar)
-            PP.Anchor(LUIE_Changelog_ContainerScrollBar, --[[#1]] nil, nil, nil, nil, nil, --[[#2]] true, nil, nil, nil, nil, nil)
-            ZO_Scroll_SetMaxFadeDistance(LUIE_Changelog_Container, PP.savedVars.ListStyle.list_fade_distance)
-            LUIE_Changelog_BackgroundMungeOverlay:SetHidden(true)
-        end
-
-        -- ===============================================================================================--
         -- ==displayleads==--
         if RDL then
             PP:CreateBackground(RDLMainWindowBG, --[[#1]] nil, nil, nil, 6, 6, --[[#2]] nil, nil, nil, -6, -6)

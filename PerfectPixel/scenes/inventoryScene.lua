@@ -23,6 +23,7 @@ PP.inventoryScene = function()
 			{	type			= "checkbox",
 				name			= GetString(PP_LAM_SCENE_INV_NO_SPIN),
 				-- tooltip			= GetString(PP_LAM_SCENE_INV_NO_SPIN_TT),
+				warning			= GetString(PP_LAM_SCENE_INV_NO_SPIN_WARNING),
 				getFunc			= function() return sv.NoSpin end,
 				setFunc			= function(value) sv.NoSpin = value end,
 				default			= def.NoSpin,

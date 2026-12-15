@@ -18,12 +18,14 @@ local stringsDe = {
 	PP_LAM_LIST_STYLE_TILE_SIZE  					= "Kachel Größe",
 	PP_LAM_LIST_STYLE_COLOR  						= "Farbe",
 	PP_LAM_LIST_STYLE_HIGHLIGHT_COLOR				= "Hervorheben Farbe",
+	PP_LAM_LIST_STYLE_SELECTED_COLOR				= "Ausgewählt Farbe",
 	PP_LAM_LIST_STYLE_THICKNESS						= "Dicke",
 	PP_LAM_LIST_STYLE_FILE_WIDTH					= "Datei Breite",
 	PP_LAM_LIST_STYLE_FILE_HEIGHT					= "Datei Höhe",
 	PP_LAM_LIST_STYLE_STRETCH_TEXTURE_EDGE			= "Textur Ecken dehnen",
 	PP_LAM_LIST_STYLE_FADE_DISTANCE					= "Ausblenden Distanz",
 	PP_LAM_LIST_STYLE_UNIFORM_CONTROL_HEIGHT		= "Höhe der Zeile",
+	PP_LAM_LIST_STYLE_CONTROL_HEIGHT				= "Höhe Listeneintrag",
 	--Other
 	PP_LAM_OTHERS									= "Anderes",
 	PP_LAM_DONOTINTERRUPT							= "Interaktive Aktionen nicht unterbrechen.",
@@ -41,12 +43,14 @@ local stringsDe = {
 	PP_LAM_COMPARATIVE_TOOLTIPS						= "Vergleichs Tooltips - Taste gedrückt halten",
 	PP_LAM_COMPARATIVE_TOOLTIPS_TT					= "Vergleichs Tooltips werden nur dann angezeigt, wenn die gebundene Taste gedrückt gehalten wird. Weise eine Taste in den Steuerung Optionen zu!",	--NEW !!!
 	PP_LAM_COMPARATIVE_TOOLTIPS_BIND				= "Vergleichs Tooltips",
+	PP_LAM_TOOLTIPS_STOLEN_ITEM					= "Gestohlener Gegenstand",
+	PP_LAM_TOOLTIPS_MYTHIC_ITEM					= "Mythischer Gegenstand",
 	--Compass
 	PP_LAM_COMPASS									= "Kompass",
 	PP_LAM_COMPASS_QUEST							= "Quest Bereich",
 	PP_LAM_COMPASS_COMBAT							= "Kampf Anzeige",
 	PP_LAM_COMPASS_BOSS_BAR						= "Boss Bar",
-	PP_LAM_COMPASS_HIDE_BOSS_BAR					= "Boss Bar ausblenden",
+	PP_LAM_COMPASS_HIDE_BOSS_BAR					= "Boss Leiste ausblenden",
 	--Keybind Strip
 	PP_LAM_KEYBIND_STRIP_INDIVIDUAL_BG				= "Individuelle Hintergrund Einstellungen",
 	--Scrolling
@@ -65,8 +69,9 @@ local stringsDe = {
 	--Inventory Scene
 	PP_LAM_SCENE_INV								= "Inventar",
 	PP_LAM_SCENE_INV_TOOLTIP						= "Dies verändert die Ansicht zur PP Version in allen Inventar Szenen, auch den Banken, Postfach und Gildenhändlern",
-	PP_LAM_SCENE_INV_NO_SPIN						= "Kamera nicht rotieren.",
+	PP_LAM_SCENE_INV_NO_SPIN						= "Kamera nicht rotieren",
 	PP_LAM_SCENE_INV_NO_SPIN_TT						= "Deaktiviere diese Einstellung, wenn du Probleme bei der Vorschau von Gegenständen bemerkst!",
+	PP_LAM_SCENE_INV_NO_SPIN_WARNING				= "Achtung: Einschalten der 'Kamera nicht rotieren' Option kann die Gegendstands Vorschau beeinträchtigen. Deaktiviere diese Einstelllung, falls du damit Probleme bekommst!",
 	--SkillsScene
 	PP_LAM_SCENE_SKILLS								= "Fertigkeiten",
 	PP_LAM_SCENE_SKILLS_SKILLS_TREE_UNWRAPPED		= "Kompletter Fertigkeiten Baum",
@@ -109,7 +114,7 @@ local stringsDe = {
 	--Help Scene
 	PP_LAM_SCENE_HELP								= "Hilfe Szene",
 	--Generic Selector Scene
-	PP_LAM_SCENE_GENERIC_SELECTOR					= "Allgemeiner Auswahl Szene",
+	PP_LAM_SCENE_GENERIC_SELECTOR					= "Allgemeine Auswahl Szene",
 	--Lockpicking Scene
 	PP_LAM_SCENE_LOCKPICKING						= "Schlosspicken Szene",
 	--Mail Scene

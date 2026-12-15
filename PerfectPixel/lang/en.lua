@@ -43,6 +43,8 @@ local stringsEn = {
 	PP_LAM_COMPARATIVE_TOOLTIPS						= "Comparative Tooltips - show onHold",
 	PP_LAM_COMPARATIVE_TOOLTIPS_TT					= "Comparative Tooltips will be shown only when you hold the assigned button. Assign a button in the control menu!",
 	PP_LAM_COMPARATIVE_TOOLTIPS_BIND				= "Comparative Tooltips",
+	PP_LAM_TOOLTIPS_STOLEN_ITEM					= "Stolen Item",
+	PP_LAM_TOOLTIPS_MYTHIC_ITEM					= "Mythic Item",
 	--Compass
 	PP_LAM_COMPASS									= "Compass",
 	PP_LAM_COMPASS_QUEST							= "Quest area",
@@ -69,6 +71,7 @@ local stringsEn = {
 	PP_LAM_SCENE_INV_TOOLTIP						= "This enables PP styling at all inventory scenes, including the banks, mail, trading house, etc.",
 	PP_LAM_SCENE_INV_NO_SPIN						= "Do not rotate the camera.",
 	PP_LAM_SCENE_INV_NO_SPIN_TT						= "Disable if you experience problems with preview features.",
+	PP_LAM_SCENE_INV_NO_SPIN_WARNING				= "Attention: Enabling 'No camera spin' might break the preview of items from inventory/vendors/collections! Disable this setting if you experience issues with the item preview!",
 	--SkillsScene
 	PP_LAM_SCENE_SKILLS								= "Skills Scene",
 	PP_LAM_SCENE_SKILLS_SKILLS_TREE_UNWRAPPED		= "Unwrapped skills tree",

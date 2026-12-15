@@ -64,9 +64,35 @@ PP.chatWindow = function()
 	--"EsoUI/Art/ChatWindow/chat_minimized_mungeBG.dds"
 	--"EsoUI/Art/ChatWindow/chat_minimized_mungeBG_highlight.dds"  alpha 0
 	--So we prehook the ShowMinBar function to remove the background textures ourselves
+	local mungeBG = bgMinBar:GetNamedChild("Munge") or bgMinBar:GetNamedChild("MungeBG")
+	local mungeHighlight = bgMinBar:GetNamedChild("MungeHighlight") or bgMinBar:GetNamedChild("Highlight")
+
 	ZO_PreHook(KEYBOARD_CHAT_SYSTEM, 'ShowMinBar', function()
-		bgMinBar:SetAlpha(0)
-		ZO_ChatWindowMinBarBG:SetHidden(not sv.styleChatMinBar)
+		if sv.styleChatMinBar then
+			-- Hide vanilla backdrop and textures when PP style is enabled
+			ZO_ChatWindowMinBarBG:SetAlpha(0)
+			if mungeBG then mungeBG:SetAlpha(0) end
+			if mungeHighlight then mungeHighlight:SetAlpha(0) end
+			-- PP backdrop will be shown by its automatic handlers
+		else
+			-- Show vanilla backdrop and textures when PP style is disabled
+			ZO_ChatWindowMinBarBG:SetAlpha(1)
+			if mungeBG then mungeBG:SetAlpha(1) end
+			if mungeHighlight then mungeHighlight:SetAlpha(0) end
+			-- Hide PP backdrop after automatic handlers have run
+			if bgMinBar.PP_BG then
+				zo_callLater(function()
+					bgMinBar.PP_BG:SetHidden(true)
+				end, 1)
+			end
+		end
+	end)
+
+	-- Hide minbar when chat is maximized
+	ZO_PostHook(KEYBOARD_CHAT_SYSTEM, 'HideMinBar', function()
+		if bgMinBar.PP_BG then
+			bgMinBar.PP_BG:SetHidden(true)
+		end
 	end)
 
 	ZO_PostHook(KEYBOARD_CHAT_SYSTEM, 'OnPlayerActivated', function(...)

@@ -11,18 +11,19 @@ PP = {
 	ADDON_NAME		= 'PerfectPixel',
 	ADDON_AUTHOR	= '@KL1SK, Baertram, DakJaniels',
 	ADDON_WEBSITE	= 'https://www.esoui.com/downloads/info2103-PerfectPixel.html',
-	ADDON_VERSION 	= '0.13.41',
+	ADDON_VERSION 	= '0.13.42',
 }
 
 local PP = PP ---@class (partial) PP
 
 --[[ LATEST UPDATE
-Version:	0.13.43
-Date:		2026-11-09
-Author:		@DakJaniels, @Baertram
+Version:	0.13.42
+Date:		2026-12-15
+Author:		@DakJaniels
 
-feat: 	Add settings menu for each scene independently to enable/disable the PP-ified look
-rework: Compass frame, chat min bar, 2 other events, SavedVariables created via PP API func
+added:  More settings for all kind of on/off visual changes of PP
+fixed:  Chat minimized backdrop (APH0N1C and DakJaniels)
+remove: LUIE changelog compatibility part (DakJaniels)
 ]]
 
 

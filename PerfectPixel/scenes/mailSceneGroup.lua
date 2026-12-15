@@ -259,7 +259,9 @@ local function Edit_MailSend()
     PP:CreateBackground(ZO_MailSend, --[[#1]] nil, nil, nil, -10, -10, --[[#2]] nil, nil, nil, 0, 6)
 
     -- Hide inventory background when mail send is open
-    PP:HideBackgroundForScene(MAIL_SEND_SCENE, ZO_PlayerInventory.PP_BG)
+    if ZO_PlayerInventory.PP_BG then
+        PP:HideBackgroundForScene(MAIL_SEND_SCENE, ZO_PlayerInventory.PP_BG)
+    end
 
     -- Position the send mail window
     PP.Anchor(ZO_MailSend, --[[#1]] TOPRIGHT, GuiRoot, TOPRIGHT, 0, 120, --[[#2]] true, BOTTOMRIGHT, GuiRoot, BOTTOMRIGHT, 0, -90)

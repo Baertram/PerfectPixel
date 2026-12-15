@@ -187,7 +187,9 @@ PP.craftStationScenes = function()
 				PP:ForceRemoveFragment(s, fr_f[l])
 			end
 			for m = 1, #h_bg do
-				PP:HideBackgroundForScene(SCENE_MANAGER:GetScene(scene), h_bg[m].PP_BG)
+				if h_bg[m].PP_BG then
+					PP:HideBackgroundForScene(SCENE_MANAGER:GetScene(scene), h_bg[m].PP_BG)
+				end
 			end
 		end
 	end

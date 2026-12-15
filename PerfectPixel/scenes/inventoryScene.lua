@@ -4,6 +4,7 @@ local namespace	= 'InventoryScene'
 PP.inventoryScene = function()
 	--===============================================================================================--
 	local sv, def = PP:AddNewSavedVars(0.2, namespace, {
+		toggle		= true,
 		NoSpin = true,
 	})
 	---------------------------------------------
@@ -11,6 +12,13 @@ PP.inventoryScene = function()
 	{	type		= "submenu",
 		name		= GetString(PP_LAM_SCENE_INV),
 		controls	= {
+			{	type			= "checkbox",
+				name			= GetString(PP_LAM_ACTIVATE),
+				getFunc			= function() return sv.toggle end,
+				setFunc			= function(value) sv.toggle = value end,
+				default			= def.toggle,
+				requiresReload	= true,
+			},
 			{	type			= "checkbox",
 				name			= GetString(PP_LAM_SCENE_INV_NO_SPIN),
 				-- tooltip			= GetString(PP_LAM_SCENE_INV_NO_SPIN_TT),
@@ -22,6 +30,18 @@ PP.inventoryScene = function()
 		 },
 	})
 	--===============================================================================================--
+
+	-- NoSpin feature - independent of toggle
+	if sv.NoSpin then
+		TREASURE_MAP_INVENTORY_SCENE:RemoveFragment(FRAME_TARGET_CENTERED_FRAGMENT)
+		TREASURE_MAP_INVENTORY_SCENE:RemoveFragment(FRAME_PLAYER_FRAGMENT)
+
+		local inventoryScene = SCENE_MANAGER:GetScene('inventory')
+		PP.RemoveFragmentFromSceneAndKeepPreviewFunctionality(inventoryScene, FRAME_PLAYER_FRAGMENT, {"PreviewInventoryItem"}, nil)
+	end
+
+	if not sv.toggle == true then return end
+
 	local tlcs = {
 		{ ZO_PlayerInventory, 'inventory' }, { ZO_CraftBag }, { ZO_InventoryWallet }, { ZO_QuestItems }, { ZO_QuickSlot_Keyboard_TopLevel }, { ZO_VengeanceInventory }, { ZO_CrownGemification_KeyboardTopLevel, "crownCrateKeyboard" },
 		{ ZO_PlayerBank, 'bank' }, { ZO_HouseBank, 'houseBank' }, { ZO_GuildBank, 'guildBank' },
@@ -125,7 +145,9 @@ PP.inventoryScene = function()
 				s:RemoveFragment(r_f[k])
 			end
 			for l = 1, #h_bg do
-				PP:HideBackgroundForScene(SCENE_MANAGER:GetScene(scene), h_bg[l].PP_BG)
+				if h_bg[l].PP_BG then
+					PP:HideBackgroundForScene(SCENE_MANAGER:GetScene(scene), h_bg[l].PP_BG)
+				end
 			end
 		end
 	end
@@ -137,46 +159,6 @@ PP.inventoryScene = function()
 	ZO_PreHookHandler(ZO_CharacterWindowStats, 'OnEffectivelyShown', function(self, hidden) self:SetWidth(303) end)
 	ZO_PreHookHandler(ZO_CharacterWindowStats, 'OnEffectivelyHidden', function(self, hidden) self:SetWidth(30) end)
 	---------------------------------------------------------------------------------------------------
-	if sv.NoSpin then
-		TREASURE_MAP_INVENTORY_SCENE:RemoveFragment(FRAME_TARGET_CENTERED_FRAGMENT)
-		TREASURE_MAP_INVENTORY_SCENE:RemoveFragment(FRAME_PLAYER_FRAGMENT)
-
-		local inventoryScene = SCENE_MANAGER:GetScene('inventory')
-		PP.RemoveFragmentFromSceneAndKeepPreviewFunctionality(inventoryScene, FRAME_PLAYER_FRAGMENT, {"PreviewInventoryItem"}, nil)
-		--[[
-
-		inventoryScene:RemoveFragment(FRAME_PLAYER_FRAGMENT)
-
-		local itemPreview						= SYSTEMS:GetObject("itemPreview")
-		local ex_PreviewInventoryItem			= itemPreview.PreviewInventoryItem
-		local ex_IsCharacterPreviewingAvailable = IsCharacterPreviewingAvailable
-
-		local function callback_EndCurrentPreview()
-			itemPreview:UnregisterCallback("EndCurrentPreview", callback_EndCurrentPreview)
-			inventoryScene:RemoveFragment(FRAME_PLAYER_FRAGMENT)
-		end
-
-		local function new_PreviewInventoryItem(...)
-			inventoryScene:AddFragment(FRAME_PLAYER_FRAGMENT)
-			itemPreview:RegisterCallback("EndCurrentPreview", callback_EndCurrentPreview)
-			return ex_PreviewInventoryItem(...)
-		end
-
-		local function new_IsCharacterPreviewingAvailable(...)
-			return true
-		end
-
-		inventoryScene:RegisterCallback("StateChange", function(oldState, newState)
-			if newState == SCENE_SHOWING then
-				IsCharacterPreviewingAvailable		= new_IsCharacterPreviewingAvailable
-				itemPreview.PreviewInventoryItem	= new_PreviewInventoryItem
-			elseif newState == SCENE_HIDDEN then
-				IsCharacterPreviewingAvailable		= ex_IsCharacterPreviewingAvailable
-				itemPreview.PreviewInventoryItem	= ex_PreviewInventoryItem
-			end
-		end)
-		]]
-	end
 
 	--SCENE_MANAGER:GetScene("stables")
 	local tabStablesBar = {ZO_StablePanelSpeedTrainRowBarContainer, ZO_StablePanelStaminaTrainRowBarContainer, ZO_StablePanelCarryTrainRowBarContainer}

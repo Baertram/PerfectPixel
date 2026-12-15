@@ -13,6 +13,7 @@ PP.tabs = function()
 	{	type				= "submenu",
 		name				= GetString(PP_LAM_TABS),
 		controls = {
+	--[[ 2026-12-15 Baertram: Not used anywhere?
 			{	type				= "checkbox",
 				name				= GetString(PP_LAM_TABS_HIDE_MENU_BAR_LABEL),
 				getFunc				= function() return SV.MenuBarLabel_toggle end,
@@ -20,6 +21,7 @@ PP.tabs = function()
 				default				= DEF.MenuBarLabel_toggle,
 				requiresReload		= true,
 			},
+	]]
 			{	type				= "checkbox",
 				name				= GetString(PP_LAM_TABS_HIDE_TOP_BAR_BG),
 				getFunc				= function() return SV.TopBarBG_toggle end,

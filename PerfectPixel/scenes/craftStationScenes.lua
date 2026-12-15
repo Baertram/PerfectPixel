@@ -201,9 +201,17 @@ PP.craftStationScenes = function()
 
 
 				--Unhide right background on crafting table open
-				EVENT_MANAGER:RegisterForEvent("PP_CraftingDisabledEvent_Start", EVENT_CRAFTING_STATION_INTERACT, function()
+				local hideSharedLeftBackgroundOnCraftSkill = {
+					[CRAFTING_TYPE_ALCHEMY] = true,
+					[CRAFTING_TYPE_ENCHANTING] = true,
+				}
+				EVENT_MANAGER:RegisterForEvent("PP_CraftingDisabledEvent_Start", EVENT_CRAFTING_STATION_INTERACT, function(eventId, craftSkill, sameStation, craftMode)
 					ZO_SharedRightPanelBackgroundLeft:SetHidden(false)
 					hideCharacterPortraitPPBG(true)
+					if hideSharedLeftBackgroundOnCraftSkill[craftSkill] then
+						ZO_SharedWideLeftPanelBackgroundLeft:SetHidden(true)
+						ZO_SharedMediumLeftPanelBackgroundLeft:SetHidden(true)
+					end
 
 					SecurePostHook(ZO_Smithing, "SetMode", function()
 						hideCharacterPortraitPPBG(true)

@@ -223,6 +223,11 @@ function PP:HideBackgroundForScene(scene, pp_bg)
 	self.backgroundsHiddenForScene[pp_bg][scene] = true
 end
 
+function PP:ShowBackgroundForScene(scene, pp_bg)
+	if not self.backgroundsHiddenForScene[pp_bg] then return end
+	self.backgroundsHiddenForScene[pp_bg][scene] = nil
+end
+
 function PP:ForceRemoveFragment(scene, targetFragment)
 	local existingFn = scene.AddFragment
 	function scene:AddFragment(fragment, ...)

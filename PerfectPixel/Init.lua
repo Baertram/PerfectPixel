@@ -11,19 +11,17 @@ PP = {
 	ADDON_NAME		= 'PerfectPixel',
 	ADDON_AUTHOR	= '@KL1SK, Baertram, DakJaniels',
 	ADDON_WEBSITE	= 'https://www.esoui.com/downloads/info2103-PerfectPixel.html',
-	ADDON_VERSION 	= '0.13.43',
+	ADDON_VERSION 	= '0.13.44',
 }
 
 local PP = PP ---@class (partial) PP
 
 --[[ LATEST UPDATE
-Version:	0.13.42
+Version:	0.13.44
 Date:		2026-12-15
-Author:		@Baertram, DakJaniels
+Author:		@Baertram
 
-added:  More settings for all kind of on/off visual changes of PP
-fixed:  Chat minimized backdrop (APH0N1C and DakJaniels)
-remove: LUIE changelog compatibility part (DakJaniels)
+fixed:  Skills and scribing scene toggle on/OFF
 ]]
 
 

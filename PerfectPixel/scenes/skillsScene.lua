@@ -5,6 +5,7 @@ PP.skillsScene = function()
 	--===============================================================================================--
 	local sv, def = PP:AddNewSavedVars(0.3, namespace, {
 		unwrappedSkillsTree	= true,
+		enableSkillsScenePPLook = true,
 	})
 	---------------------------------------------
 	table.insert(PP.optionsData,
@@ -13,15 +14,47 @@ PP.skillsScene = function()
 		controls = {
 			--Skills tree---------------------------------
 			{	type				= "checkbox",
-				name				= GetString(PP_LAM_SCENE_SKILLS_SKILLS_TREE_UNWRAPPED),
-				getFunc				= function() return sv.unwrappedSkillsTree end,
-				setFunc				= function(value) sv.unwrappedSkillsTree = value end,
-				default				= def.unwrappedSkillsTree,
-				requiresReload		= true,
+				 name				= GetString(PP_LAM_ACTIVATE),
+				 getFunc				= function() return sv.enableSkillsScenePPLook end,
+				 setFunc				= function(value) sv.enableSkillsScenePPLook = value end,
+				 default				= def.enableSkillsScenePPLook,
+				 requiresReload		= true,
+			},
+			{	type				= "checkbox",
+				 name				= GetString(PP_LAM_SCENE_SKILLS_SKILLS_TREE_UNWRAPPED),
+				 getFunc				= function() return sv.unwrappedSkillsTree end,
+				 setFunc				= function(value) sv.unwrappedSkillsTree = value end,
+				 default				= def.unwrappedSkillsTree,
+				 requiresReload		= true,
+				 disabled 			= function() return not sv.enableSkillsScenePPLook end,
 			},
 		},
 	})
 	--===============================================================================================--
+
+	if not sv.enableSkillsScenePPLook then
+		--Enable the shared right background at the scribing skills scene again, as it shows
+		SecurePostHook(SCRIBING_KEYBOARD, "OnDeferredInitialize", function ()
+			-- Specific fragment handling
+			local scribingPanelKeyboardFragment = SCRIBING_FRAGMENT_KEYBOARD
+			scribingPanelKeyboardFragment:RegisterCallback("StateChange", function(oldState, newState)
+				if newState == SCENE_FRAGMENT_SHOWN then
+					ZO_SharedRightPanelBackgroundLeft:SetHidden(false)
+				end
+			end)
+		end)
+
+		SecurePostHook(SCRIBING_LIBRARY_KEYBOARD, "OnDeferredInitialize", function ()
+			-- Additional setup specific to scribing library
+			local rightPanelTitleFragment = RIGHT_PANEL_TITLE_FRAGMENT
+			rightPanelTitleFragment:RegisterCallback("StateChange", function (oldState, newState)
+				if newState == SCENE_FRAGMENT_SHOWN then
+					ZO_SharedRightPanelBackgroundLeft:SetHidden(false)
+				end
+			end)
+		end)
+	end
+
 	-- local skillsScene = SCENE_MANAGER:GetScene('skills')
 	KEYBOARD_SKILLS_SCENE:RemoveFragment(FRAME_PLAYER_FRAGMENT)
 	KEYBOARD_SKILLS_SCENE:RemoveFragment(FRAME_EMOTE_FRAGMENT_SKILLS)

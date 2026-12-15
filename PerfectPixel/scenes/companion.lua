@@ -5,6 +5,7 @@ PP.companionsScene = function()
 	--===============================================================================================--
 	local sv, def = PP:AddNewSavedVars(0.3, namespace, {
 		unwrappedSkillsTree	= true,
+		enableCompanionSkillsScenePPLook = true,
 	})
 	---------------------------------------------
 	table.insert(PP.optionsData,
@@ -13,14 +14,25 @@ PP.companionsScene = function()
 				 controls = {
 					 --Skills tree---------------------------------
 					 {	type				= "checkbox",
+						  name				= GetString(PP_LAM_ACTIVATE),
+						  getFunc				= function() return sv.enableCompanionSkillsScenePPLook end,
+						  setFunc				= function(value) sv.enableCompanionSkillsScenePPLook = value end,
+						  default				= def.enableCompanionSkillsScenePPLook,
+						  requiresReload		= true,
+					 },
+					 {	type				= "checkbox",
 						  name				= GetString(PP_LAM_SCENE_SKILLS_SKILLS_TREE_UNWRAPPED),
 						  getFunc				= function() return sv.unwrappedSkillsTree end,
 						  setFunc				= function(value) sv.unwrappedSkillsTree = value end,
 						  default				= def.unwrappedSkillsTree,
 						  requiresReload		= true,
+						  disabled 				= function() return not sv.enableCompanionSkillsScenePPLook end,
 					 },
 				 },
 			})
+
+	--Disabled scene in settings?
+	if not sv.enableCompanionSkillsScenePPLook then return end
 
 	--===============================================================================================--
 	--Companion keyboard object

@@ -1,12 +1,13 @@
 local PP = PP ---@class (partial) PP
 local removeFragmentsFromScene = PP.removeFragmentsFromScene
 
+local achievementsScene = SCENE_MANAGER:GetScene('achievements')
 local DEFAULT_JOURNAL_SCENES = {
 	{ scene = QUEST_JOURNAL_SCENE,							gVar = QUEST_JOURNAL_KEYBOARD,		},
 	{ scene = ANTIQUITY_JOURNAL_KEYBOARD_SCENE,				gVar = ANTIQUITY_JOURNAL_KEYBOARD,	},
 	{ scene = SCENE_MANAGER:GetScene('cadwellsAlmanac'),	gVar = CADWELLS_ALMANAC,			},
 	{ scene = LORE_LIBRARY_SCENE,							gVar = LORE_LIBRARY,				},
-	{ scene = SCENE_MANAGER:GetScene('achievements'),		gVar = ACHIEVEMENTS,				--[[sceneShowCallback = achievementsProgressBars]]},
+	{ scene = achievementsScene,							gVar = ACHIEVEMENTS,				--[[sceneShowCallback = achievementsProgressBars]]},
 	{ scene = LEADERBOARDS_SCENE,							gVar = LEADERBOARDS,				},
 }
 
@@ -18,10 +19,56 @@ local FRAGMENTS_TO_REMOVE = {
 	JOURNAL_TITLE_FRAGMENT,
 }
 
+local SV
+
+local function SetupSavedVariables()
+	local SV_VER		= 0.4
+	local DEF = {
+		largeQuestList	= true,
+		enableJournalScenePPLook = true,
+		enableJournalSceneAchievementsPPLook = true,
+	}
+	SV = PP:AddNewSavedVars(SV_VER, "JournalScene", DEF)
+	---------------------------------------------
+	table.insert(PP.optionsData,
+			{	type				= "submenu",
+				 name				= GetString(PP_LAM_SCENE_JOURNAL),
+				 controls = {
+					 {	type				= "checkbox",
+						  name				= GetString(PP_LAM_ACTIVATE),
+						  getFunc				= function() return SV.enableJournalScenePPLook end,
+						  setFunc				= function(value) SV.enableJournalScenePPLook = value end,
+						  default				= DEF.enableJournalScenePPLook,
+						  requiresReload		= true,
+					 },
+					 {	type				= "checkbox",
+						  name				= GetString(PP_LAM_SCENE_JOURNAL_ACHIEVEMENTS),
+						  getFunc				= function() return SV.enableJournalSceneAchievementsPPLook end,
+						  setFunc				= function(value) SV.enableJournalSceneAchievementsPPLook = value end,
+						  default				= DEF.enableJournalSceneAchievementsPPLook,
+						  disabled 				= function() return not SV.enableJournalScenePPLook end,
+						  requiresReload		= true,
+					 },
+					 {	type				= "checkbox",
+						  name				= GetString(PP_LAM_SCENE_JOURNAL_QUEST_LARGE_LIST),
+						  getFunc				= function() return SV.largeQuestList end,
+						  setFunc				= function(value) SV.largeQuestList = value end,
+						  default				= DEF.largeQuestList,
+						  disabled 				= function() return not SV.enableJournalScenePPLook end,
+						  requiresReload		= true,
+					 },
+				 },
+			})
+end
+
 local function EditScene(scene, topLevelControl, editElementsFunc, ...)
 	-- local filter 		= 		gVar.filter or gVar.categoryFilter
 	-- local progressBar   = 		gVar.categoryProgress
 	-- local sceneShowCallback = 	scenes[i].sceneShowCallback
+
+	--Achievements scene disabled in settings?
+	if scene == achievementsScene and not SV.enableJournalSceneAchievementsPPLook then return end
+
 
 	removeFragmentsFromScene(scene, FRAGMENTS_TO_REMOVE)
 
@@ -61,36 +108,14 @@ local function EditScene(scene, topLevelControl, editElementsFunc, ...)
 end
 PP.journalSceneGroupEditScene = EditScene
 
-local SV
 
-local function SetupSavedVariables()
-	local SV_VER		= 0.4
-	local DEF = {
-		largeQuestList	= true,
-	}
-	SV = PP:AddNewSavedVars(SV_VER, "JournalScene", DEF)
-	---------------------------------------------
-	table.insert(PP.optionsData,
-			{	type				= "submenu",
-					name				= GetString(PP_LAM_SCENE_JOURNAL),
-					controls = {
-						{	type				= "checkbox",
-							name				= GetString(PP_LAM_SCENE_JOURNAL_QUEST_LARGE_LIST),
-							getFunc				= function() return SV.largeQuestList end,
-							setFunc				= function(value) SV.largeQuestList = value end,
-							default				= DEF.largeQuestList,
-							requiresReload		= true,
-						},
-					},
-			})
-end
+
+
 
 local JOURNAL_SCROLLBAR_SB = { 180, 180, 180, 0.7 }
 local JOURNAL_SCROLLBAR_BD = { 20, 20, 20, 0.7 }
 
 local function Edit_ZO_QuestJournal()
-	SetupSavedVariables()
-
 	-- Update 50: quest list UI lives on ZO_QUEST_JOURNAL_QUESTS_KEYBOARD (QuestsPanel), not flat globals
 	local questsKeyboard = ZO_QUEST_JOURNAL_QUESTS_KEYBOARD
 	if not questsKeyboard or not questsKeyboard.control then
@@ -508,10 +533,12 @@ end
 
 local function Edit_ZO_Achievements()
 	--achievements--ZO_Achievements--------------------------------------------------------------------
+	if not SV.enableJournalSceneAchievementsPPLook then return end
 
 	--PTS API101043 2024-08-07
 	local achievementsObj = ACHIEVEMENTS  -- scenes[5].gVar --ACHIEVEMENTS
 	PP.onDeferredInitCheck(achievementsObj, function()
+
 		PP.ScrollBar(ZO_AchievementsContentsCategories, --[[sb_c]] 180, 180, 180, 0.7, --[[bd_c]] 20, 20, 20, 0.7, false)
 		PP.ScrollBar(achievementsObj.contentList, --[[sb_c]] 180, 180, 180, 0.7, --[[bd_c]] 20, 20, 20, 0.7, false)
 		PP.ScrollBar(GetControl(achievementsObj.summaryInset, "ProgressBars"), --[[sb_c]] 180, 180, 180, 0.7, --[[bd_c]] 20, 20, 20, 0.7, false)
@@ -575,6 +602,9 @@ PP.journalSceneGroup = function()
 	-- local function achievementsProgressBars()
 	-- 	PP.Bars(ACHIEVEMENTS.summaryProgressBarsScrollChild, false, nil, nil, nil, nil, true)
 	-- end
+	SetupSavedVariables()
+	--Journal scene is not enabled? Abort here now
+	if not SV.enableJournalScenePPLook then return end
 
 	for _, scene in ipairs(DEFAULT_JOURNAL_SCENES) do
 		if scene.gVar == QUEST_JOURNAL_KEYBOARD then

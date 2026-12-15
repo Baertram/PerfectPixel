@@ -79,6 +79,7 @@ local stringsDe = {
 	--Journal Scene
 	PP_LAM_SCENE_JOURNAL							= "Journal",
 	PP_LAM_SCENE_JOURNAL_QUEST_LARGE_LIST			= "Große Quest Liste",
+	PP_LAM_SCENE_JOURNAL_ACHIEVEMENTS				= "Errungenschaften",
 	--World map
 	PP_LAM_SCENE_WORLDMAP							= "Werltkarte",
 	PP_LAM_SCENE_WORLDMAP_LARGE						= "Große Karte",

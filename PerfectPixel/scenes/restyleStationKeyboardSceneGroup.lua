@@ -23,10 +23,17 @@ PP.restyleStationKeyboardSceneGroup = function()
 	})
 --===============================================================================================--
 
-	if not SV.enableScenesPPLook then return end
-
 	--restyle_station_keyboard--ZO_RESTYLE_SCENE--ZO_RestyleStationTopLevel_Keyboard-------------------
 	local restyleStationScene = SCENE_MANAGER:GetScene('restyle_station_keyboard')
+
+	if not SV.enableScenesPPLook then
+		--reanchor a bit to the bottom as it overlays the menu buttons at the top
+		PP.onDeferredInitCheck(ZO_RESTYLE_STATION_KEYBOARD, function()
+			ZO_DyeingTopLevel_KeyboardSortBy:ClearAnchors()
+			ZO_DyeingTopLevel_KeyboardSortBy:SetAnchor(TOPRIGHT, ZO_DyeingTopLevel_Keyboard, TOPRIGHT, 0, 130)
+		end)
+		return
+	end
 
 	restyleStationScene:RemoveFragment(RIGHT_BG_FRAGMENT)
 	restyleStationScene:RemoveFragment(MEDIUM_LEFT_PANEL_BG_FRAGMENT)

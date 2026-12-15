@@ -31,13 +31,6 @@ PP.companionsScene = function()
 				 },
 			})
 
-	--Disabled scene in settings?
-	if not sv.enableCompanionSkillsScenePPLook then return end
-
-	--===============================================================================================--
-	--Companion keyboard object
-	local companionKeyboard = COMPANION_KEYBOARD
-
 
 	--===============================================================================================--
 	--Companion character (1st shown upon talking to companion)
@@ -45,6 +38,22 @@ PP.companionsScene = function()
 	local companionCharacterKeyboardScene = COMPANION_CHARACTER_KEYBOARD_SCENE
 	local companionCharacterKeyboardFragment = COMPANION_CHARACTER_KEYBOARD_FRAGMENT
 	--OnDeferredInit: No
+
+
+	--Disabled scene in settings?
+	if not sv.enableCompanionSkillsScenePPLook then
+		companionCharacterKeyboardFragment:RegisterCallback("StateChange", function(oldState, newState)
+			if newState == SCENE_SHOWN and HasActiveCompanion() then
+				ZO_SharedThinLeftPanelBackgroundLeft:SetHidden(false)
+				ZO_SharedThinLeftPanelBackgroundRight:SetHidden(false)
+			end
+		end)
+		return
+	end
+
+	--===============================================================================================--
+	--Companion keyboard object
+	local companionKeyboard = COMPANION_KEYBOARD
 
 	local onCompanionCharacterSceneDone = false
 	local function onCompanionCharacterSceneShown()

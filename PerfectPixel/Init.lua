@@ -36,18 +36,18 @@ local defaultWiderWidthForTLCs = 1100
 local defaultExtraWiderWidthForTLCs = 1275
 constants.TLCControlsWidthSupported = {
 	--Colection books
-	["ZO_CollectionsBook_TopLevel"] 					= { new = defaultWiderWidthForTLCs, default = defaultNormalWidthForTLCs },
-	["ZO_DLCBook_Keyboard"] 							= { new = defaultExtraWiderWidthForTLCs, default = defaultNormalWidthForTLCs },
-	["ZO_HousingBook_Keyboard"] 						= { new = defaultExtraWiderWidthForTLCs, default = defaultNormalWidthForTLCs },
-	["ZO_OutfitStylesBook_Keyboard_TopLevel"] 			= { new = 950, 	default = defaultNormalWidthForTLCs },
-	["ZO_OutfitStylesPanelTopLevel_Keyboard"] 			= { new = 675,	default = 595 },
-	["ZO_ItemSetsBook_Keyboard_TopLevel"] 				= { new = defaultExtraWiderWidthForTLCs, default = defaultNormalWidthForTLCs },
-	["ZO_TributePatronBook_Keyboard_TopLevel"] 			= { new = 1310, default = defaultNormalWidthForTLCs },
+	["ZO_CollectionsBook_TopLevel"] 					= { new = defaultWiderWidthForTLCs, default = defaultNormalWidthForTLCs, svName = "CollectionsSceneGroup" },
+	["ZO_DLCBook_Keyboard"] 							= { new = defaultExtraWiderWidthForTLCs, default = defaultNormalWidthForTLCs, svName = "CollectionsSceneGroup" },
+	["ZO_HousingBook_Keyboard"] 						= { new = defaultExtraWiderWidthForTLCs, default = defaultNormalWidthForTLCs, svName = "CollectionsSceneGroup" },
+	["ZO_OutfitStylesBook_Keyboard_TopLevel"] 			= { new = 950, 	default = defaultNormalWidthForTLCs, svName = "CollectionsSceneGroup" },
+	["ZO_OutfitStylesPanelTopLevel_Keyboard"] 			= { new = 675,	default = 595, svName = "CollectionsSceneGroup" },
+	["ZO_ItemSetsBook_Keyboard_TopLevel"] 				= { new = defaultExtraWiderWidthForTLCs, default = defaultNormalWidthForTLCs, svName = "CollectionsSceneGroup" },
+	["ZO_TributePatronBook_Keyboard_TopLevel"] 			= { new = 1310, default = defaultNormalWidthForTLCs, svName = "CollectionsSceneGroup" },
 	--Outfit stattion (Restyle, Dye)
 	--["ZO_RestyleStationTopLevel_Keyboard"] = --
 }
 constants.TLCControlsHeightSupported = {
-	["ZO_PlayerEmote_Keyboard_TopLevelEmoteContainer"] 	= { new = 1100, default = 600 },
+	["ZO_PlayerEmote_Keyboard_TopLevelEmoteContainer"] 	= { new = 1100, default = 600, svName = "CollectionsSceneGroup" },
 }
 -- PP Constants -^-
 

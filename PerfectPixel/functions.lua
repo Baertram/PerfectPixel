@@ -1201,21 +1201,48 @@ function PP.GetAllTopLevelResizeHeight()
 	end
 end
 
+local lastSVNameForTopLevelResizeChecks, lastSVEnabledStateForTopLevelResizeChecks
 function PP.AllTopLevelResizeChecks()
 	for tlcControlName, data in pairs(TLCControlsWidthSupported) do
-		local newWidth = data.new
-		local defWidth =  data.default
-		local tlcControl = GetControl(tlcControlName)
-		if tlcControl ~= nil then
-			PP_topLevelResizeCheck(true, tlcControl, "window_style_wider", newWidth, defWidth)
+		--261215 check if the SV toggle of the scene is enabled and if not do not change the width!
+		local applyNow = false
+		local svName = data.svName
+		if svName ~= nil and lastSVNameForTopLevelResizeChecks ~= svName then
+			local sv = PP:GetSavedVars(svName)
+			applyNow = sv.enableScenesPPLook
+			lastSVEnabledStateForTopLevelResizeChecks = applyNow
+		else
+			applyNow = lastSVEnabledStateForTopLevelResizeChecks
+		end
+		if applyNow == nil then applyNow = true end
+		if applyNow then
+			local newWidth = data.new
+			local defWidth =  data.default
+			local tlcControl = GetControl(tlcControlName)
+			if tlcControl ~= nil then
+				PP_topLevelResizeCheck(true, tlcControl, "window_style_wider", newWidth, defWidth)
+			end
 		end
 	end
 	for tlcControlName, data in pairs(TLCControlsHeightSupported) do
-		local newHeight = data.new
-		local defHeight =  data.default
-		local tlcControl = GetControl(tlcControlName)
-		if tlcControl ~= nil then
-			PP_topLevelResizeCheck(false, tlcControl, "window_style_wider", newHeight, defHeight)
+		--261215 check if the SV toggle of the scene is enabled and if not do not change the height!
+		local applyNow = false
+		local svName = data.svName
+		if svName ~= nil and lastSVNameForTopLevelResizeChecks ~= svName then
+			local sv = PP:GetSavedVars(svName)
+			applyNow = sv.enableScenesPPLook
+			lastSVEnabledStateForTopLevelResizeChecks = applyNow
+		else
+			applyNow = lastSVEnabledStateForTopLevelResizeChecks
+		end
+		if applyNow == nil then applyNow = true end
+		if applyNow then
+			local newHeight = data.new
+			local defHeight =  data.default
+			local tlcControl = GetControl(tlcControlName)
+			if tlcControl ~= nil then
+				PP_topLevelResizeCheck(false, tlcControl, "window_style_wider", newHeight, defHeight)
+			end
 		end
 	end
 end

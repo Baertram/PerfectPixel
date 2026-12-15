@@ -23,6 +23,7 @@ PP.collectionsSceneGroup = function()
 	})
 --===============================================================================================--
 
+	--Collections scene PPified disabled?
 	if not SV.enableScenesPPLook then return end
 
 	--orig

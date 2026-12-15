@@ -117,7 +117,7 @@ local stringsDe = {
 	--Generic Selector Scene
 	PP_LAM_SCENE_GENERIC_SELECTOR					= "Allgemeine Auswahl Szene",
 	--Lockpicking Scene
-	PP_LAM_SCENE_LOCKPICKING						= "Schlosspicken Szene",
+	PP_LAM_SCENE_LOCKPICKING						= "Schloss knacken Szene",
 	--Mail Scene
 	PP_LAM_SCENE_MAIL								= "Post Szene",
 	--Notifications Scene

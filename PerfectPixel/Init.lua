@@ -19,7 +19,7 @@ local PP = PP ---@class (partial) PP
 --[[ LATEST UPDATE
 Version:	0.13.42
 Date:		2026-12-15
-Author:		@DakJaniels
+Author:		@Baertram, DakJaniels
 
 added:  More settings for all kind of on/off visual changes of PP
 fixed:  Chat minimized backdrop (APH0N1C and DakJaniels)

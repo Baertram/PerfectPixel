@@ -47,7 +47,7 @@ PP.tooltips = function()
 			PP:AddBackdropSettings(namespace),
 			PP:AddEdgeSettings(namespace),
 			{
-				{	type = "header", name = 'Edge color',},
+				{	type = "header", name = GetString(PP_LAM_TOOLTIPS_EDGE_COLOR),},
 				{	type				= "colorpicker",
 					name				= 'Stolen Item',
 					getFunc				= function() return unpack(sv.edge_col_stolen) end,

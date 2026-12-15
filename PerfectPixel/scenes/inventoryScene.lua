@@ -14,6 +14,7 @@ PP.inventoryScene = function()
 		controls	= {
 			{	type			= "checkbox",
 				name			= GetString(PP_LAM_ACTIVATE),
+				tooltip			= GetString(PP_LAM_SCENE_INV_TOOLTIP),
 				getFunc			= function() return sv.toggle end,
 				setFunc			= function(value) sv.toggle = value end,
 				default			= def.toggle,

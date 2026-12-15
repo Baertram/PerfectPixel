@@ -140,11 +140,11 @@ PP.compass = function ()
                          -- Boss bar-----------------------------------
                          {
                              type = "header",
-                             name = "Boss Bar",
+                             name = GetString(PP_LAM_COMPASS_BOSS_BAR),
                          },
                          {
                              type           = "checkbox",
-                             name           = "Hide boss bar",
+                             name           = GetString(PP_LAM_COMPASS_HIDE_BOSS_BAR),
                              getFunc        = function () return SV.hideBossBar end,
                              setFunc        = function (value) SV.hideBossBar = value end,
                              default        = DEF.hideBossBar,

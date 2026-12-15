@@ -42,7 +42,7 @@ PP.keybindStrip = function()
 					disabled		= function() return not sv.toggle end,
 				},
 				{	type				= "checkbox",
-					name				= "Individual background settings",
+					name				= GetString(PP_LAM_KEYBIND_STRIP_INDIVIDUAL_BG),
 					getFunc				= function() return sv.individual_color_settings end,
 					setFunc				= function(value) sv.individual_color_settings = value end,
 					default				= def.individual_color_settings,

@@ -45,9 +45,26 @@ local stringsDe = {
 	PP_LAM_COMPASS									= "Kompass",
 	PP_LAM_COMPASS_QUEST							= "Quest Bereich",
 	PP_LAM_COMPASS_COMBAT							= "Kampf Anzeige",
+	PP_LAM_COMPASS_BOSS_BAR						= "Boss Bar",
+	PP_LAM_COMPASS_HIDE_BOSS_BAR					= "Boss Bar ausblenden",
+	--Keybind Strip
+	PP_LAM_KEYBIND_STRIP_INDIVIDUAL_BG				= "Individuelle Hintergrund Einstellungen",
+	--Scrolling
+	PP_LAM_SCROLLING								= "Scrolling (BETA)",
+	PP_LAM_SCROLLING_DURATION						= "Dauer",
+	PP_LAM_SCROLLING_INTENSITY						= "Intensität",
+	--Tooltips
+	PP_LAM_TOOLTIPS_EDGE_COLOR						= "Rand Farbe",
 	--[LAM Scenes]
+	--Loot Scene
+	PP_LAM_SCENE_LOOT								= "Loot",
+	PP_LAM_SCENE_LOOT_MOVABLE						= "Verschiebbares Fenster",
+	PP_LAM_SCENE_LOOT_MOUSE_FOCUS					= "Maus Fokus auf den 1. Slot",
+	PP_LAM_SCENE_LOOT_ADAPTIVE_SIZE				= "Adaptive Fenstergröße",
+	PP_LAM_SCENE_LOOT_MAX_SIZE						= "Maximale Größe (Slots)",
 	--Inventory Scene
 	PP_LAM_SCENE_INV								= "Inventar",
+	PP_LAM_SCENE_INV_TOOLTIP						= "Dies verändert die Ansicht zur PP Version in allen Inventar Szenen, auch den Banken, Postfach und Gildenhändlern",
 	PP_LAM_SCENE_INV_NO_SPIN						= "Kamera nicht rotieren.",
 	PP_LAM_SCENE_INV_NO_SPIN_TT						= "Deaktiviere diese Einstellung, wenn du Probleme bei der Vorschau von Gegenständen bemerkst!",
 	--SkillsScene

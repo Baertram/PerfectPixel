@@ -12,7 +12,7 @@ PP.scrolling = function()
 	-----------------------------------------
 	table.insert(PP.optionsData,
 	{	type				= "submenu",
-		name				= 'Scrolling (BETA)',
+		name				= GetString(PP_LAM_SCROLLING),
 		controls = {
 			{	type				= "checkbox",
 				name				= GetString(PP_LAM_ACTIVATE),
@@ -21,7 +21,7 @@ PP.scrolling = function()
 				default				= DEF.toggle,
 				requiresReload		= true,
 			},
-			{	type 				= "slider", name = 'Duration',
+			{	type 				= "slider", name = GetString(PP_LAM_SCROLLING_DURATION),
 				max					= 1000, min = 1,
 				getFunc				= function() return SV.duration end,
 				setFunc				= function(value) SV.duration = value end,
@@ -29,7 +29,7 @@ PP.scrolling = function()
 				width				= "half",
 				disabled			= function() return not SV.toggle end,
 			},
-			{	type 				= "slider", name = 'Intensity',
+			{	type 				= "slider", name = GetString(PP_LAM_SCROLLING_INTENSITY),
 				min					= 0.0, max = 10.0, step = 0.01, decimals = 2,
 				getFunc				= function() return SV.intensity end,
 				setFunc				= function(value) SV.intensity = value end,

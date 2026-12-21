@@ -330,6 +330,21 @@ PP.compatibility = function ()
 
             -- CraftBagExtendedTradeMenu:SetParent(parent)
             -- PP.Anchor(CraftBagExtendedTradeMenu,		--[[#1]] TOPLEFT, parent,		TOPLEFT, 80, 0)
+
+            local tradeScene = SCENE_MANAGER:GetScene("trade")
+            PP:HideBackgroundForScene(TRADING_HOUSE_SCENE, ZO_CraftBag.PP_BG)
+            PP:HideBackgroundForScene(MAIL_SEND_SCENE, ZO_CraftBag.PP_BG)
+            PP:HideBackgroundForScene(tradeScene, ZO_CraftBag.PP_BG)
+            CRAFT_BAG_FRAGMENT:RegisterCallback("StateChange", function(oldState, newState)
+                if newState == SCENE_FRAGMENT_SHOWN then
+                    local currentScene = SCENE_MANAGER:GetCurrentScene()
+                    if currentScene == TRADING_HOUSE_SCENE and TRADING_HOUSE:IsInSellMode() then
+                        ZO_CraftBag.PP_BG:SetHidden(true)
+                    elseif currentScene == MAIL_SEND_SCENE or currentScene == tradeScene then
+                        ZO_CraftBag.PP_BG:SetHidden(true)
+                    end
+                end
+            end)
         end
         -- ===============================================================================================--
 
@@ -774,6 +789,7 @@ PP.compatibility = function ()
                 PP.Anchor(AwesomeGuildStoreGuildSelector, LEFT, ZO_TradingHouseTitle, LEFT, 0, -2)
                 PP.Anchor(AwesomeGuildStoreGuildSelectorComboBoxOpenDropdown, LEFT, AwesomeGuildStoreGuildSelectorComboBoxSelectedItemText, RIGHT, 3, 5)
                 PP.Font(AwesomeGuildStoreGuildSelectorComboBoxSelectedItemText, PP.f.u67, 30, "outline", --[[Alpha]] 0.9, --[[Color]] nil, nil, nil, nil, --[[StyleColor]] 0, 0, 0, 0.8)
+                PP.Anchor(ZO_TradingHouseTitleAGSGuildInfoButton, LEFT, ZO_TradingHouseTitleLabel, RIGHT, 20, -10)
                 PP.ScrollBar(AwesomeGuildStoreFilterArea)
                 ZO_Scroll_SetMaxFadeDistance(AwesomeGuildStoreFilterArea, 10)
                 PP.ScrollBar(AwesomeGuildStoreActivityWindowContainerListContents)
@@ -793,7 +809,58 @@ PP.compatibility = function ()
                 PP.PostHooksSetupCallback(list, 2, 1, nil, OnUpdateFn)
                 PP.PostHooksSetupCallback(list, 1, 3, nil, OnUpdateFn)
                 PP.PostHooksSetupCallback(list, 2, 3, nil, OnUpdateFn)
+
+                AwesomeGuildStoreFilterArea:ClearAnchors()
+                AwesomeGuildStoreFilterArea:SetAnchor(TOPLEFT, ZO_TradingHouseBrowseItemsLeftPane, TOPLEFT, 0, 0)
+                AwesomeGuildStoreFilterArea:SetAnchor(BOTTOMRIGHT, ZO_TradingHouseBrowseItemsLeftPane, BOTTOMRIGHT, 16, 0)
             end
+            local guildInfoScene = SCENE_MANAGER:GetScene("AGS_guildInfo")
+            local guildInfoControl = GUILD_BROWSER_GUILD_INFO_KEYBOARD.control
+            PP.removeFragmentsFromScene(guildInfoScene, { FRAME_PLAYER_FRAGMENT, RIGHT_BG_FRAGMENT, TREE_UNDERLAY_FRAGMENT, TITLE_FRAGMENT, GUILD_LINK_TITLE_FRAGMENT })
+            PP:CreateBackground(guildInfoControl, nil, nil, nil, -10, -10, nil, nil, nil, 0, 10)
+            PP.Anchor(guildInfoControl, TOPRIGHT, GuiRoot, TOPRIGHT, 0, 120, true, BOTTOMRIGHT, GuiRoot, BOTTOMRIGHT, 0, -70)
+            PP.ScrollBar(ZO_GuildBrowser_GuildInfo_Keyboard_TopLevelInfoPanel, 180, 180, 180, 0.7, 20, 20, 20, 0.7, false)
+            ZO_Scroll_SetMaxFadeDistance(ZO_GuildBrowser_GuildInfo_Keyboard_TopLevelInfoPanel, 10)
+
+            local function StyleAwesomeGuildStoreList(listControl)
+                PP.ScrollBar(listControl, 180, 180, 180, 0.7, 20, 20, 20, 0.7, false)
+                ZO_Scroll_SetMaxFadeDistance(listControl, 10)
+            end
+
+            local function StyleAwesomeGuildStoreTab(sceneName, windowControl)
+                local scene = SCENE_MANAGER:GetScene(sceneName)
+                local titleDivider = ZO_SharedTitle:GetNamedChild("Divider")
+                PP.removeFragmentsFromScene(scene, { FRAME_PLAYER_FRAGMENT, RIGHT_BG_FRAGMENT })
+                PP:CreateBackground(windowControl, nil, nil, nil, -10, -10, nil, nil, nil, 0, 10)
+                PP.Anchor(windowControl, TOPRIGHT, GuiRoot, TOPRIGHT, 0, 120, true, BOTTOMRIGHT, GuiRoot, BOTTOMRIGHT, 0, -70)
+                StyleAwesomeGuildStoreList(windowControl:GetNamedChild("List"))
+                StyleAwesomeGuildStoreList(windowControl:GetNamedChild("Details"):GetNamedChild("History"):GetNamedChild("List"))
+
+                scene:RegisterCallback("StateChange", function(oldState, newState)
+                    if newState == SCENE_SHOWING then
+                        titleDivider:SetHidden(true)
+                    elseif newState == SCENE_HIDDEN then
+                        titleDivider:SetHidden(false)
+                    end
+                end)
+            end
+
+            StyleAwesomeGuildStoreTab("AGS_guildTraders", AwesomeGuildStoreGuildTraders)
+            PP.Anchor(AwesomeGuildStoreGuildTradersList, nil, nil, nil, nil, nil, true, nil, nil, nil, nil, -230)
+            StyleAwesomeGuildStoreTab("AGS_guilds", AwesomeGuildStoreGuilds)
+
+            PP:HideBackgroundForScene(TRADING_HOUSE_SCENE, ZO_PlayerBank.PP_BG)
+            PP:HideBackgroundForScene(TRADING_HOUSE_SCENE, ZO_CraftBag.PP_BG)
+            BANK_FRAGMENT:RegisterCallback("StateChange", function(oldState, newState)
+                if newState == SCENE_FRAGMENT_SHOWN and TRADING_HOUSE_SCENE:IsShowing() and TRADING_HOUSE:IsInSellMode() then
+                    ZO_PlayerBank.PP_BG:SetHidden(true)
+                end
+            end)
+            CRAFT_BAG_FRAGMENT:RegisterCallback("StateChange", function(oldState, newState)
+                if newState == SCENE_FRAGMENT_SHOWN and TRADING_HOUSE_SCENE:IsShowing() and TRADING_HOUSE:IsInSellMode() then
+                    ZO_CraftBag.PP_BG:SetHidden(true)
+                end
+            end)
             -- Add function to load callback table
             tinsert(PP.LoadFunc_TRADING_HOUSE, AwesomeGuildStore_Compatibility)
         end
@@ -989,6 +1056,10 @@ PP.compatibility = function ()
 					PP.Anchor(ZO_TradingHouseBrowseItemsRightPaneSearchSortByTimeRemainingName, RIGHT, ZO_TradingHouseBrowseItemsRightPaneSearchSortByPricePerUnitName, LEFT, 0, 0) -- fix "Time" header to not overlay the name header at guildstore (with ATT enabled)
                     ZO_TradingHouse:SetWidth(1000)
                 end
+
+                MasterMerchantReopenButton:ClearAnchors()
+                MasterMerchantReopenButton:SetAnchor(TOP, ZO_TradingHouseBrowseItemsLeftPane, BOTTOM, 0, 10)
+                MasterMerchantPriceCalculator:SetParent(ZO_TradingHousePostItemPane)
             end
             tinsert(PP.LoadFunc_TRADING_HOUSE, MasterMerchant_Compatibility)
 

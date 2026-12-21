@@ -195,13 +195,67 @@ PP.tradingHouseScene = function()
 	local function LeftPaneUpdate()
 		PP.Font(ZO_TradingHouseBrowseItemsLeftPaneGlobalFeatureAreaQualitySelectedItemText, --[[Font]] PP.f.u67, 15, "")
 	end
-	local function RightPaneUpdateShow()
-		PP:CreateBackground(ZO_SharedRightBackgroundLeft,		--[[#1]] nil, nil, nil, 0, 1, --[[#2]] nil, nil, nil, -4, -2)
+	local function HideVanillaTradingHouseBackgroundTextures()
 		ZO_SharedRightBackgroundLeft:SetHidden(true)
-		ZO_SharedRightBackgroundLeft.PP_BG:SetHidden(false)
+		ZO_SharedRightBackgroundRight:SetHidden(true)
+		ZO_SharedTreeUnderlay:SetHidden(true)
 	end
-	local function RightPaneUpdateHide()
-		ZO_SharedRightBackgroundLeft.PP_BG:SetHidden(true)
+	local function RestoreVanillaTradingHouseBackgroundTextures()
+		ZO_SharedRightBackgroundLeft:SetHidden(false)
+		ZO_SharedRightBackgroundRight:SetHidden(false)
+	end
+	local function TradingHouseBackgroundShow()
+		PP:CreateBackground(ZO_TradingHouse, --[[#1]] nil, nil, nil, -10, -10, --[[#2]] nil, nil, nil, 0, 10)
+		HideVanillaTradingHouseBackgroundTextures()
+		ZO_TradingHouse.PP_BG:SetHidden(false)
+	end
+	local function TradingHouseBackgroundHide()
+		ZO_TradingHouse.PP_BG:SetHidden(true)
+		RestoreVanillaTradingHouseBackgroundTextures()
+	end
+	local function ReanchorControlToTradingHouseWindow(control, parentControl)
+		local _, firstPoint, firstRelativeTo, firstRelativePoint, firstOffsetX, firstOffsetY = control:GetAnchor(0)
+		local secondAnchorValid, secondPoint, secondRelativeTo, secondRelativePoint, secondOffsetX, secondOffsetY = control:GetAnchor(1)
+		local firstTarget = firstRelativeTo or control:GetParent()
+		local secondTarget = secondRelativeTo or control:GetParent()
+		if firstTarget == parentControl and (not secondAnchorValid or secondTarget == parentControl) then
+			return
+		end
+
+		control:ClearAnchors()
+		control:SetAnchor(firstPoint, parentControl, firstRelativePoint, firstOffsetX, firstOffsetY)
+		if secondAnchorValid then
+			control:SetAnchor(secondPoint, parentControl, secondRelativePoint, secondOffsetX, secondOffsetY)
+		end
+	end
+	local function FitTradingHouseLayout()
+		local tradingHouseControl = ZO_TradingHouse
+		local leftPane = ZO_TradingHouseBrowseItemsLeftPane
+		local postItemPane = ZO_TradingHousePostItemPane
+		local postedItems = ZO_TradingHousePostedItems
+
+		ReanchorControlToTradingHouseWindow(leftPane, tradingHouseControl)
+		ReanchorControlToTradingHouseWindow(postItemPane, tradingHouseControl)
+		ReanchorControlToTradingHouseWindow(postedItems, tradingHouseControl)
+
+		TradingHouseBackgroundShow()
+	end
+	local tradingHouseLayoutApplied = false
+	PP:HideBackgroundForScene(tradingHouseScene, ZO_PlayerInventory.PP_BG)
+	local function HideSellTabInventoryBackgrounds()
+		if TRADING_HOUSE:IsInSellMode() then
+			ZO_PlayerInventory.PP_BG:SetHidden(true)
+		end
+	end
+	local function ApplyTradingHouseLayout()
+		if not tradingHouseLayoutApplied then
+			for _, layoutFunction in ipairs(PP.LoadFunc_TRADING_HOUSE) do
+				layoutFunction()
+			end
+			tradingHouseLayoutApplied = true
+		end
+		FitTradingHouseLayout()
+		HideSellTabInventoryBackgrounds()
 	end
 
 --==ZO_TradingHouseSearchHistoryTopLevel_Keyboard================================================--
@@ -258,19 +312,25 @@ PP.tradingHouseScene = function()
 		rowControl.backdrop:SetCenterColor(unpack(PP.savedVars.ListStyle.list_skin_backdrop_col))
 	end)
 --===============================================================================================--
-	PP.LoadFunc_TRADING_HOUSE = { UpdateSetupCallback, LeftPaneUpdate, UpdateSortBy, RightPaneUpdateShow }
+	PP.LoadFunc_TRADING_HOUSE = { UpdateSetupCallback, LeftPaneUpdate, UpdateSortBy, TradingHouseBackgroundShow }
 
-	EVENT_MANAGER:RegisterForEvent(PP.ADDON_NAME .. "tradingHouseScene", EVENT_OPEN_TRADING_HOUSE, function()
-		for _, fn in pairs(PP.LoadFunc_TRADING_HOUSE) do
-			fn()
+	ZO_PostHook(TRADING_HOUSE, "OpenTradingHouse", ApplyTradingHouseLayout)
+	ZO_PostHook(TRADING_HOUSE, "HandleTabSwitch", HideSellTabInventoryBackgrounds)
+	INVENTORY_FRAGMENT:RegisterCallback("StateChange", function(oldState, newState)
+		if newState == SCENE_FRAGMENT_SHOWN and tradingHouseScene:IsShowing() then
+			HideSellTabInventoryBackgrounds()
 		end
-		EVENT_MANAGER:UnregisterForEvent(PP.ADDON_NAME .. "tradingHouseScene", EVENT_OPEN_TRADING_HOUSE)
 	end)
 	tradingHouseScene:RegisterCallback("StateChange", function(oldState, newState)
 		if newState == SCENE_SHOWING then
-			RightPaneUpdateShow()
+			TradingHouseBackgroundShow()
 		elseif newState == SCENE_HIDDEN then
-			RightPaneUpdateHide()
+			TradingHouseBackgroundHide()
+		end
+	end)
+	RIGHT_BG_FRAGMENT:RegisterCallback("StateChange", function(oldState, newState)
+		if newState == SCENE_FRAGMENT_SHOWN and tradingHouseScene:IsShowing() then
+			HideVanillaTradingHouseBackgroundTextures()
 		end
 	end)
 	TREE_UNDERLAY_FRAGMENT:RegisterCallback("StateChange", function(oldState, newState)

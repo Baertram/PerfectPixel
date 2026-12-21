@@ -6,6 +6,8 @@ PP.tradingHouseScene = function()
 	local inventorySV = PP:GetSavedVars('InventoryScene')
 	if not inventorySV or not inventorySV.toggle then return end
 
+	local tradingHouseScene = TRADING_HOUSE_SCENE
+
 	local TopOffsetY	= 110
 	local BottomOffsetY	= -90
 
@@ -193,6 +195,14 @@ PP.tradingHouseScene = function()
 	local function LeftPaneUpdate()
 		PP.Font(ZO_TradingHouseBrowseItemsLeftPaneGlobalFeatureAreaQualitySelectedItemText, --[[Font]] PP.f.u67, 15, "")
 	end
+	local function RightPaneUpdateShow()
+		PP:CreateBackground(ZO_SharedRightBackgroundLeft,		--[[#1]] nil, nil, nil, 0, 1, --[[#2]] nil, nil, nil, -4, -2)
+		ZO_SharedRightBackgroundLeft:SetHidden(true)
+		ZO_SharedRightBackgroundLeft.PP_BG:SetHidden(false)
+	end
+	local function RightPaneUpdateHide()
+		ZO_SharedRightBackgroundLeft.PP_BG:SetHidden(true)
+	end
 
 --==ZO_TradingHouseSearchHistoryTopLevel_Keyboard================================================--
 	TRADING_HOUSE_SEARCH_HISTORY_KEYBOARD_FRAGMENT:ClearCallbackRegistry() --.callbackRegistry = nil
@@ -248,12 +258,24 @@ PP.tradingHouseScene = function()
 		rowControl.backdrop:SetCenterColor(unpack(PP.savedVars.ListStyle.list_skin_backdrop_col))
 	end)
 --===============================================================================================--
-	PP.LoadFunc_TRADING_HOUSE = { UpdateSetupCallback, LeftPaneUpdate, UpdateSortBy, }
+	PP.LoadFunc_TRADING_HOUSE = { UpdateSetupCallback, LeftPaneUpdate, UpdateSortBy, RightPaneUpdateShow }
 
 	EVENT_MANAGER:RegisterForEvent(PP.ADDON_NAME .. "tradingHouseScene", EVENT_OPEN_TRADING_HOUSE, function()
 		for _, fn in pairs(PP.LoadFunc_TRADING_HOUSE) do
 			fn()
 		end
 		EVENT_MANAGER:UnregisterForEvent(PP.ADDON_NAME .. "tradingHouseScene", EVENT_OPEN_TRADING_HOUSE)
+	end)
+	tradingHouseScene:RegisterCallback("StateChange", function(oldState, newState)
+		if newState == SCENE_SHOWING then
+			RightPaneUpdateShow()
+		elseif newState == SCENE_HIDDEN then
+			RightPaneUpdateHide()
+		end
+	end)
+	TREE_UNDERLAY_FRAGMENT:RegisterCallback("StateChange", function(oldState, newState)
+		if newState == SCENE_SHOWN and tradingHouseScene:IsShowing() then
+			ZO_SharedTreeUnderlay:SetHidden(true)
+		end
 	end)
 end

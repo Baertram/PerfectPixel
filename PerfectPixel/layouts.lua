@@ -339,7 +339,7 @@ PP:NewLayout('inventory', {
 				y = 0
 			},
 			fragments = false
-		}
+		},
 	}
 )
 

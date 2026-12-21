@@ -330,6 +330,21 @@ PP.compatibility = function ()
 
             -- CraftBagExtendedTradeMenu:SetParent(parent)
             -- PP.Anchor(CraftBagExtendedTradeMenu,		--[[#1]] TOPLEFT, parent,		TOPLEFT, 80, 0)
+
+            local tradeScene = SCENE_MANAGER:GetScene("trade")
+            PP:HideBackgroundForScene(TRADING_HOUSE_SCENE, ZO_CraftBag.PP_BG)
+            PP:HideBackgroundForScene(MAIL_SEND_SCENE, ZO_CraftBag.PP_BG)
+            PP:HideBackgroundForScene(tradeScene, ZO_CraftBag.PP_BG)
+            CRAFT_BAG_FRAGMENT:RegisterCallback("StateChange", function(oldState, newState)
+                if newState == SCENE_FRAGMENT_SHOWN then
+                    local currentScene = SCENE_MANAGER:GetCurrentScene()
+                    if currentScene == TRADING_HOUSE_SCENE and TRADING_HOUSE:IsInSellMode() then
+                        ZO_CraftBag.PP_BG:SetHidden(true)
+                    elseif currentScene == MAIL_SEND_SCENE or currentScene == tradeScene then
+                        ZO_CraftBag.PP_BG:SetHidden(true)
+                    end
+                end
+            end)
         end
         -- ===============================================================================================--
 

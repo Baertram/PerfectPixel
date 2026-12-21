@@ -1055,6 +1055,10 @@ PP.compatibility = function ()
 					PP.Anchor(ZO_TradingHouseBrowseItemsRightPaneSearchSortByTimeRemainingName, RIGHT, ZO_TradingHouseBrowseItemsRightPaneSearchSortByPricePerUnitName, LEFT, 0, 0) -- fix "Time" header to not overlay the name header at guildstore (with ATT enabled)
                     ZO_TradingHouse:SetWidth(1000)
                 end
+
+                MasterMerchantReopenButton:ClearAnchors()
+                MasterMerchantReopenButton:SetAnchor(TOP, ZO_TradingHouseBrowseItemsLeftPane, BOTTOM, 0, 10)
+                MasterMerchantPriceCalculator:SetParent(ZO_TradingHousePostItemPane)
             end
             tinsert(PP.LoadFunc_TRADING_HOUSE, MasterMerchant_Compatibility)
 

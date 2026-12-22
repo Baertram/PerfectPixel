@@ -205,7 +205,7 @@ PP.tradingHouseScene = function()
 		ZO_SharedRightBackgroundRight:SetHidden(false)
 	end
 	local function TradingHouseBackgroundShow()
-		PP:CreateBackground(ZO_TradingHouse, --[[#1]] nil, nil, nil, -10, -10, --[[#2]] nil, nil, nil, 0, 10)
+		PP:CreateBackground(ZO_TradingHouse, --[[#1]] nil, nil, nil, -10, -6, --[[#2]] nil, nil, nil, 0, 10)
 		HideVanillaTradingHouseBackgroundTextures()
 		ZO_TradingHouse.PP_BG:SetHidden(false)
 	end

@@ -17,6 +17,7 @@ local tlcs = {
 	{ ZO_AlchemyTopLevelInventory, 'alchemy' },
 	--Provisioning
 	{ ZO_ProvisionerTopLevel, 'provisioner' },
+	{ ZO_ProvisionerTopLevelFilletPanel },
 	--Retrait
 	{ ZO_RetraitStation_KeyboardTopLevelRetraitPanel, 'retrait_keyboard_root' },
 }
@@ -406,6 +407,35 @@ PP.craftStationScenes = function()
 	PP:SetLockFn(ZO_ProvisionerTopLevelTabsLabel,		'SetAnchor')
 	PP:SetLockFn(ZO_ProvisionerTopLevelTabs,			'SetAnchor')
 	ZO_ProvisionerTopLevelTabs.m_object.m_buttonPadding = 5
+
+	local provisionerPanel = ZO_ProvisionerTopLevelPanel
+	local filletPanel = ZO_ProvisionerTopLevelFilletPanel
+	local function RefreshProvisionerPanelBackgroundForFilletTab()
+		local provisionerPanelBackground = provisionerPanel.PP_BG
+		if not provisionerPanelBackground then
+			return
+		end
+
+		if filletPanel:IsControlHidden() then
+			if not provisionerPanel:IsControlHidden() then
+				provisionerPanelBackground:SetHidden(false)
+			end
+		else
+			provisionerPanelBackground:SetHidden(true)
+		end
+	end
+	ZO_PostHookHandler(filletPanel, "OnEffectivelyShown", RefreshProvisionerPanelBackgroundForFilletTab)
+	ZO_PostHookHandler(filletPanel, "OnEffectivelyHidden", RefreshProvisionerPanelBackgroundForFilletTab)
+	ZO_PostHookHandler(provisionerPanel, "OnEffectivelyShown", RefreshProvisionerPanelBackgroundForFilletTab)
+
+	-- Fillet inventory tabs are the FISH filter row under the station tabs, not the station tab row.
+	-- Keep the mouse-enabled inventory below the station tab divider so FILLET/Food/Drink stay clickable.
+	local filletInventory = filletPanel:GetNamedChild("Inventory")
+	local filletInventoryTabs = filletPanel:GetNamedChild("InventoryTabs")
+	local filletInventoryFilterDivider = filletPanel:GetNamedChild("InventoryFilterDivider")
+	PP.Anchor(filletInventory, --[[#1]] TOPLEFT, filletPanel, TOPLEFT, 0, 52, --[[#2]] true, BOTTOMRIGHT, filletPanel, BOTTOMRIGHT, 0, 0)
+	PP.Anchor(filletInventoryTabs, --[[#1]] TOPRIGHT, filletPanel, TOPRIGHT, -20, 60)
+	PP.Anchor(filletInventoryFilterDivider, --[[#1]] TOP, filletPanel, TOP, 0, 98)
 
 	-- function ZO_Provisioner:OnTabFilterChanged(filterData)
 	-- function ZO_Provisioner:ConfigureFromSettings(settings)

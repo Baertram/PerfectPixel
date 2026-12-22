@@ -322,6 +322,11 @@ PP:NewLayout('inventory', {
 				t_y = 110
 			}
 		},
+		[ZO_ProvisionerTopLevelFilletPanel] = {
+			list = {
+				t_y = 130
+			}
+		},
 		[ZO_RetraitStation_KeyboardTopLevelRetraitPanel] = {
 			list = {
 				t_y = 84

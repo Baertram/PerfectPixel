@@ -1,5 +1,5 @@
 ## APIVersion: 101051 101052
-## Version: 0.13.45
+## Version: 0.13.46
 ## AddOnVersion: 001345
 ## Title: PerfectPixel
 ## Author: @KL1SK, Baertram, Dakjaniels

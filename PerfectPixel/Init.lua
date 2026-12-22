@@ -11,17 +11,17 @@ PP = {
 	ADDON_NAME		= 'PerfectPixel',
 	ADDON_AUTHOR	= '@KL1SK, Baertram, DakJaniels',
 	ADDON_WEBSITE	= 'https://www.esoui.com/downloads/info2103-PerfectPixel.html',
-	ADDON_VERSION 	= '0.13.45',
+	ADDON_VERSION 	= '0.13.46',
 }
 
 local PP = PP ---@class (partial) PP
 
 --[[ LATEST UPDATE
-Version:	0.13.45
-Date:		2026-12-20
-Author:		@Baertram
+Version:	0.13.46
+Date:		2026-12-22
+Author:		@DakJaniels
 
-fixed:  AwesomeGuildStore integration
+fixed:  Layouts for Trading house - AwesomeGuildStore, CraftBagExtended
 ]]
 
 

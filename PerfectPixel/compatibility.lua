@@ -829,6 +829,9 @@ PP.compatibility = function ()
 
             local function StyleAwesomeGuildStoreTab(sceneName, windowControl)
                 local scene = SCENE_MANAGER:GetScene(sceneName)
+                if not scene or not windowControl then
+                    return
+                end
                 local titleDivider = ZO_SharedTitle:GetNamedChild("Divider")
                 PP.removeFragmentsFromScene(scene, { FRAME_PLAYER_FRAGMENT, RIGHT_BG_FRAGMENT })
                 PP:CreateBackground(windowControl, nil, nil, nil, -10, -10, nil, nil, nil, 0, 10)
@@ -845,9 +848,15 @@ PP.compatibility = function ()
                 end)
             end
 
-            StyleAwesomeGuildStoreTab("AGS_guildTraders", AwesomeGuildStoreGuildTraders)
-            PP.Anchor(AwesomeGuildStoreGuildTradersList, nil, nil, nil, nil, nil, true, nil, nil, nil, nil, -230)
-            StyleAwesomeGuildStoreTab("AGS_guilds", AwesomeGuildStoreGuilds)
+            -- AGS only creates AGS_guildTraders / AGS_guilds when Enable guild trader list is on.
+            -- The XML windows still exist when that setting is off, but the scenes do not.
+            local awesomeGuildStoreSaveDataKey = GetWorldName() .. GetDisplayName()
+            local awesomeGuildStoreSaveData = AwesomeGuildStore_Data and AwesomeGuildStore_Data[awesomeGuildStoreSaveDataKey]
+            if awesomeGuildStoreSaveData and awesomeGuildStoreSaveData.guildTraderListEnabled then
+                StyleAwesomeGuildStoreTab("AGS_guildTraders", AwesomeGuildStoreGuildTraders)
+                PP.Anchor(AwesomeGuildStoreGuildTradersList, nil, nil, nil, nil, nil, true, nil, nil, nil, nil, -230)
+                StyleAwesomeGuildStoreTab("AGS_guilds", AwesomeGuildStoreGuilds)
+            end
 
             PP:HideBackgroundForScene(TRADING_HOUSE_SCENE, ZO_PlayerBank.PP_BG)
             PP:HideBackgroundForScene(TRADING_HOUSE_SCENE, ZO_CraftBag.PP_BG)
